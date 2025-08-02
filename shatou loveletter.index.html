@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>孙颖莎王楚钦 | 致派派们的信</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        #heart-canvas {
+            background-color: black;
+        }
+        #letter {
+            display: none;
+            padding: 20px;
+            white-space: pre-wrap;
+            font-size: 16px;
+            overflow-y: auto;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <canvas id="heart-canvas"></canvas>
+        <div id="letter"></div>
+    </div>
+
+    <script>
+        // 爱心绘制
+        const canvas = document.getElementById("heart-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        function drawHeart() {
+            ctx.fillStyle = "red";
+            ctx.beginPath();
+            
+            const scale = Math.min(window.innerWidth, window.innerHeight) / 150;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            for(let i = 0; i < 600; i++) {
+                const t = i / 20 * Math.PI;
+                const x = centerX + 16 * Math.pow(Math.sin(t), 3) * scale;
+                const y = centerY - (13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)) * scale;
+                ctx.lineTo(x, y);
+            }
+            
+            ctx.fill();
+            
+            // 文字
+            ctx.fillStyle = "white";
+            ctx.font = `bold ${scale * 7}px Arial`;
+            ctx.textAlign = "center";
+            ctx.fillText("王楚欽 ❤ 孫穎莎", centerX, centerY + scale * 5);
+        }
+
+        // 打字机效果信件
+        function typeWriter() {
+            const letterDiv = document.getElementById("letter");
+            letterDiv.style.display = "block";
+            document.getElementById("heart-canvas").style.display = "none";
+            
+            const text = `致亲爱的派派们：
+
+我看到你们了。
+
+有时我们偷偷溜出场馆，会看到挂有我们挂件的你们。
+蹲在街道捧着手机，有些急的说为什么打不到车。
+埋怨着行李机怎么那么重。
+吐槽着场馆安保太严肃，连相机都带不进去，哽咽的说为什么录下的视频那么抖。
+
+看着你们略有些匆忙的搬起行李箱走下楼梯。
+每走几步就歇一下，样子看起来有些狼狈。
+其实那时候我们的手已经伸出去了，想要帮帮你。
+但我们是公众人物，纵使有这份心，肯定也不可以突然的出现。
+其实那时候心真的挺五味杂陈的，也有一种无力感。
+
+可下一秒，就看到你们的身边多出了一双手。
+塞给了你什么东西，然后笑着帮你抬起行李。
+那时候以为是你的朋友，你的家人，或者是你的挚爱。
+可后来发现你们的分道扬镳，发现你们包上同样的挂件，才知道你们只是萍水相逢的路人。
+或者说，是另一个我们。
+
+在我们没能出现的地方，及时的给予了另一份的温暖。
+你们说千金难求的一票却看不清我们的正脸，觉得很难过，又很满足。
+但我想说，其实我们已经看清你们了。
+
+你们说路途遥远，实在是太累了，甚至每一场都是在赌，赌会不会有我们的出现。
+但我想说，其实每一个与你擦肩而过的路人，或是每一个给予你援手的朋友，都有可能是我们。
+
+我们永远都会下个赛场见。
+
+所以，现在不知在何处的你，不要再为一时的分离而伤心了。
+
+当你在收拾包的时候看到这封信，看到这句话的时候，不要惊讶。
+偷偷给你塞的。就当我们见了一面吧。
+
+这是我们给你的一封信。
+                                                                                 ---- 孙颖莎王楚钦`;
+            
+            let i = 0;
+            function typing() {
+                if (i < text.length) {
+                    letterDiv.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, 50);
+                    letterDiv.scrollTop = letterDiv.scrollHeight;
+                }
+            }
+            typing();
+        }
+
+        // 初始化
+        drawHeart();
+        setTimeout(typeWriter, 3000);
+
+        // 窗口大小调整
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            drawHeart();
+        });
+    </script>
+</body>
+</html>
